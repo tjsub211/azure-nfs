@@ -1,0 +1,16 @@
+[Unit]
+Description=pc-hotspot LAN ADB waiter (Pixel IMS register)
+After=default.target
+
+[Service]
+Type=simple
+# setup-pixel-ims-lan.sh 把脚本软链到 ~/bin，故与仓库检出位置无关。
+ExecStart=%h/bin/wait-phone-adb.sh
+Restart=on-failure
+RestartSec=5
+Environment=ADB_SERVER_SOCKET=localfilesystem:/tmp/adb-phonemanager.sock
+
+# 由 reload-pixel-ims.sh 随热点启停；不在登录时自启（setup 脚本不 enable）。
+
+[Install]
+WantedBy=default.target

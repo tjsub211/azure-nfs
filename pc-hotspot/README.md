@@ -13,6 +13,7 @@
 | `scripts/setup-hotspot.sh` | 一键安装到系统 |
 
 开热点时自动 `reload-nfs.sh start`；关热点时停 `nfs-server` + `nfsdcld`。
+同时后台 `reload-pixel-ims.sh start`（[`../pixel-ims-lan/`](../pixel-ims-lan/)：无线 ADB 触发 Pixel IMS，连不上就跳过，绝不阻塞热点）；关热点时停其等待服务（不动手机 IMS）。
 
 ## 默认示例（请自行修改）
 

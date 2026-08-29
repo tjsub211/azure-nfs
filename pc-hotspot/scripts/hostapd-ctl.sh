@@ -84,6 +84,16 @@ reload_nfs() {
   "$script" "$mode" || true
 }
 
+# 随热点启停 pixel-ims-lan（无线 ADB → phonemanager register-pixel-ims.sh）
+# 后台执行、绝不阻塞热点：手机可能没连上或未开无线调试。
+reload_pixel_ims() {
+  local mode="${1:-auto}"
+  local script="${RELOAD_PIXEL_IMS:-$HOME/bin/reload-pixel-ims.sh}"
+  [[ -x "$script" ]] || script="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/pixel-ims-lan/scripts/reload-pixel-ims.sh"
+  [[ -x "$script" ]] || return 0
+  "$script" "$mode" >/dev/null 2>&1 &
+}
+
 start() {
   nmcli device set "$IF" managed no 2>/dev/null || true
   iw reg set CN 2>/dev/null || true
@@ -123,6 +133,7 @@ start() {
     --dhcp-authoritative --dhcp-leasefile="$LEASE" &
   echo $! > "${RUN}/dnsmasq.pid"
   reload_nfs start
+  reload_pixel_ims start
 }
 
 stop() {
@@ -132,6 +143,7 @@ stop() {
   firewall-cmd --quiet --zone=trusted --remove-interface="$IF" 2>/dev/null || true
   systemctl stop "hostapd@${HOTSPOT}" 2>/dev/null || true
   reload_nfs stop
+  reload_pixel_ims stop
   nft delete table ip "$NFT" 2>/dev/null || true
   del_direct_route_rules
   restore_uplink_qdisc
