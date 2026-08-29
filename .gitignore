@@ -2,3 +2,5 @@
 .cursor/
 hotspot/
 pixel-ims-lan/configs/pixel-ims-lan.env
+__pycache__/
+*.pyc
