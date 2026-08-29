@@ -168,7 +168,7 @@ probe_phone_adb_port() {
 # 主动发现：已有设备 → 上次成功 IP:port → 邻居/租约 IP 试 5555 → mDNS → 端口扫
 # 命中即写 PHONE_ADB_* 并返回 0。
 resolve_phone_adb() {
-  local kind addr port ip hint last_ip last_port
+  local kind addr port ip="" hint="" last_ip="" last_port=""
   PHONE_ADB_IP=""; PHONE_ADB_PORT=""; PHONE_ADB_SERIAL=""
 
   # 1) 上次成功的 IP:port（约 60ms，命中率最高）
